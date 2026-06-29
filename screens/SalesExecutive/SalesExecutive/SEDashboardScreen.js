@@ -1,0 +1,155 @@
+import React from 'react';
+import { View, Text } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+
+import {
+  ExecutiveScreen,
+  Card,
+  StatCard,
+  ActionTile,
+  Avatar,
+  ProgressBar,
+  SectionTitle,
+  COLORS,
+  styles,
+} from './SECommon';
+
+export default function SEDashboardScreen({ navigation }) {
+  return (
+    <ExecutiveScreen
+      navigation={navigation}
+      title="Sales Executive Dashboard"
+      subtitle="Open assigned PDF work and track daily submission status."
+      active="Dashboard"
+    >
+      <Card>
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <Avatar label="K" size={58} />
+          <View style={{ flex: 1 }}>
+            <Text style={{ color: COLORS.navy, fontSize: 18, fontWeight: '900' }}>
+              Hello, Kavya Nair
+            </Text>
+            <Text style={{ color: COLORS.muted, fontWeight: '700', marginTop: 3 }}>
+              Sles Executive
+            </Text>
+          </View>
+        </View>
+      </Card>
+
+      <View style={{ flexDirection: 'row', marginBottom: 14 }}>
+        <StatCard icon="clipboard-outline" label="Assigned Today" value="3" bg={COLORS.softBlue} color={COLORS.blue} />
+        <StatCard icon="document-text-outline" label="Open PDFs" value="2" bg={COLORS.softPurple} color={COLORS.purple} />
+        <StatCard icon="checkmark-circle-outline" label="Submitted" value="1" bg={COLORS.softGreen} color={COLORS.green} />
+        <StatCard icon="time-outline" label="Pending" value="2" bg={COLORS.softOrange} color={COLORS.orange} />
+      </View>
+
+      <Card>
+        <SectionTitle title="Current Tasks" />
+        <TaskRow
+          icon="document-text"
+          title="Campaign Analysis"
+          sub="Open PDF"
+          priority="High Priority"
+          color={COLORS.red}
+          onPress={() => navigation.navigate('SETaskDetails')}
+        />
+        <TaskRow
+          icon="document-text-outline"
+          title="Lead Source Summary"
+          sub="Open PDF"
+          priority="Medium Priority"
+          color={COLORS.orange}
+          onPress={() => navigation.navigate('SETaskDetails')}
+        />
+      </Card>
+
+      <Card>
+        <SectionTitle title="Today’s Status" />
+        <StatusRow icon="refresh-outline" label="In Progress" value="2" percent={70} color={COLORS.blue} />
+        <StatusRow icon="checkmark-circle-outline" label="Completed" value="1" percent={35} color={COLORS.green} />
+      </Card>
+
+      <Card>
+        <SectionTitle title="Quick Actions" />
+        <View style={{ flexDirection: 'row' }}>
+          <ActionTile
+            icon="document-text-outline"
+            label="Open Assigned PDF"
+            bg={COLORS.softBlue}
+            color={COLORS.blue}
+            onPress={() => navigation.navigate('SEAssignedTasks')}
+          />
+          <ActionTile
+            icon="cloud-upload-outline"
+            label="Submit Work"
+            bg={COLORS.softGreen}
+            color={COLORS.green}
+            onPress={() => navigation.navigate('SESubmitCompletedWork')}
+          />
+        </View>
+        <View style={{ flexDirection: 'row' }}>
+          <ActionTile
+            icon="calendar-outline"
+            label="Apply Leave"
+            bg={COLORS.softPurple}
+            color={COLORS.purple}
+            onPress={() => navigation.navigate('SELeaveIssue')}
+          />
+          <ActionTile
+            icon="alert-circle-outline"
+            label="Raise Issue"
+            bg={COLORS.softOrange}
+            color={COLORS.orange}
+            onPress={() => navigation.navigate('SELeaveIssue')}
+          />
+        </View>
+      </Card>
+    </ExecutiveScreen>
+  );
+}
+
+function TaskRow({ icon, title, sub, priority, color, onPress }) {
+  return (
+    <View
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        borderWidth: 1,
+        borderColor: COLORS.line,
+        borderRadius: 14,
+        padding: 12,
+        marginBottom: 10,
+      }}
+    >
+      <View style={[styles.smallIcon, { backgroundColor: `${color}18` }]}>
+        <Ionicons name={icon} size={18} color={color} />
+      </View>
+
+      <View style={{ flex: 1 }}>
+        <Text style={{ color: COLORS.navy, fontWeight: '900', fontSize: 15 }}>{title}</Text>
+        <Text style={{ color: COLORS.blue, fontWeight: '900', marginTop: 4 }}>
+          <Ionicons name="document-outline" size={13} /> {sub}
+        </Text>
+      </View>
+
+      <View style={{ backgroundColor: `${color}15`, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 6 }}>
+        <Text style={{ color, fontWeight: '900', fontSize: 11 }}>{priority}</Text>
+      </View>
+
+      <Ionicons name="chevron-forward" size={20} color={COLORS.muted} />
+    </View>
+  );
+}
+
+function StatusRow({ icon, label, value, percent, color }) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 14 }}>
+      <View style={[styles.smallIcon, { backgroundColor: `${color}18` }]}>
+        <Ionicons name={icon} size={18} color={color} />
+      </View>
+      <Text style={{ width: 100, color: COLORS.navy, fontWeight: '900' }}>{label}</Text>
+      <ProgressBar value={percent} color={color} />
+      <Text style={{ color: COLORS.navy, fontWeight: '900', fontSize: 18, marginLeft: 12 }}>{value}</Text>
+    </View>
+  );
+}

@@ -1,0 +1,39 @@
+AUROV REAL ESTATE - BACKEND + FRONTEND SETUP
+
+Your PC IPv4 used in frontend API:
+192.168.0.17
+
+MySQL:
+CREATE DATABASE aurov_db;
+USE aurov_db;
+
+Backend Windows PowerShell:
+cd Backend/aurov-backend
+mvn clean install
+mvn spring-boot:run
+
+Swagger:
+http://localhost:8080/swagger-ui/index.html
+
+Frontend Windows PowerShell:
+npm install
+npm install axios
+npm install react-native-razorpay
+npx expo prebuild
+npx expo run:android --device
+
+Important:
+- Mobile and PC must be on same Wi-Fi.
+- For real mobile, base URL is already set to http://192.168.0.17:8080/api in src/api/api.js.
+- For Android emulator, change it to http://10.0.2.2:8080/api.
+- For Expo Go, react-native-razorpay will not work because it is a native SDK. Use prebuild/run android.
+- Set Gmail/Razorpay env variables before backend run:
+  $env:MAIL_USERNAME="yourgmail@gmail.com"
+  $env:MAIL_PASSWORD="gmail-app-password"
+  $env:RAZORPAY_KEY_ID="rzp_test_xxxxx"
+  $env:RAZORPAY_KEY_SECRET="xxxxx"
+
+Default first admin login created on backend startup:
+Email: admin@aurov.com
+Password: Admin@12345
+Change these in application.properties / env before production.
